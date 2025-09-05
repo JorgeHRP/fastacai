@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Cadastro de Unidade{% endblock %}
+{% block content %}
+  <h2>Cadastrar Unidade</h2>
+
+  {% if mensagem %}
+    <div class="alert alert-success">{{ mensagem }}</div>
+  {% endif %}
+  {% if erro %}
+    <div class="alert alert-danger">{{ erro }}</div>
+  {% endif %}
+
+  <!-- Formulário de Cadastro -->
+  <form method="POST" class="mb-4">
+    <div class="mb-3">
+      <label>Nome da Unidade</label>
+      <input type="text" name="nome" class="form-control" required>
+    </div>
+    <button class="btn btn-success">Cadastrar</button>
+  </form>
+
+  <!-- Listagem das Unidades -->
+  <div class="card">
+    <div class="card-header bg-dark text-white">
+      Unidades Cadastradas
+    </div>
+    <ul class="list-group list-group-flush">
+      {% for u in unidades %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ u.nome }}
+        <form method="POST" style="margin:0;">
+          <input type="hidden" name="delete_id" value="{{ u.id }}">
+          <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
+        </form>
+      </li>
+      {% endfor %}
+      {% if unidades|length == 0 %}
+        <li class="list-group-item text-muted">Nenhuma unidade cadastrada</li>
+      {% endif %}
+    </ul>
+  </div>
+{% endblock %}

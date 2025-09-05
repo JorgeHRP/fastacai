@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Pedidos Gerados{% endblock %}
+{% block content %}
+  <h2>📦 Pedidos Gerados</h2>
+
+  {% if respostas %}
+    <ul class="list-group mb-4">
+      {% for r in respostas %}
+        {% if r.status == "Registrado" or r.status == "OK" %}
+          <li class="list-group-item list-group-item-success">
+            ✅ {{ r.fornecedor }} → Pedido registrado com sucesso
+          </li>
+        {% else %}
+          <li class="list-group-item list-group-item-danger">
+            ❌ {{ r.fornecedor }} → {{ r.status }}
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="alert alert-warning">Nenhum pedido foi gerado.</div>
+  {% endif %}
+
+  {% if webhook_status %}
+    {% if "sucesso" in webhook_status %}
+      <div class="alert alert-success">
+        📡 {{ "Pedido realizado com sucesso" }}
+      </div>
+    {% elif "Erro" in webhook_status or "erro" in webhook_status %}
+      <div class="alert alert-danger">
+        📡 {{ webhook_status }}
+      </div>
+    {% else %}
+      <div class="alert alert-warning">
+        📡 {{ webhook_status }}
+      </div>
+    {% endif %}
+  {% endif %}
+
+  <div class="mt-4">
+    <a href="{{ url_for('registrar_estoque') }}" class="btn btn-primary">⬅ Voltar</a>
+  </div>
+{% endblock %}

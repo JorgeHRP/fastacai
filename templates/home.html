@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+  <h1>Bem-vindo, {{ usuario }}</h1>
+  <p>Sistema de gestão Fast Açaí.</p>
+  {% if admin %}
+    <div class="alert alert-info">Você é administrador e tem acesso a cadastros.</div>
+  {% else %}
+    <div class="alert alert-secondary">Acesse "Registrar Estoque" para lançar sua semana.</div>
+  {% endif %}
+{% endblock %}

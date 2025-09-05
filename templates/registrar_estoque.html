@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Registrar Estoque{% endblock %}
+{% block content %}
+  <h2>📝 Registrar Estoque</h2>
+
+  <form method="POST">
+    {% for cat_id, cat_nome in categorias.items() %}
+      <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+          {{ cat_nome }}
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-4 p-3">
+          {% for p in produtos if p.categoria_id == cat_id %}
+          <div class="col">
+            <div class="card h-100 text-center">
+              {% if p.foto %}
+                <img src="{{ p.foto }}" class="card-img-top mx-auto d-block" style="width:120px; height:auto;" alt="{{ p.nome }}">
+              {% else %}
+                <div class="text-muted py-5">[sem foto]</div>
+              {% endif %}
+              <div class="card-body">
+                <h5 class="card-title">{{ p.nome }}</h5>
+                <select name="produto_{{ p.id }}" class="form-select w-50 mx-auto">
+                  <option value="0">0</option>
+                  {% for i in range(1, 21) %}
+                    <option value="{{ i }}">{{ i }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+          {% if not (produtos | selectattr("categoria_id", "equalto", cat_id) | list) %}
+            <div class="text-muted p-3">Nenhum produto nesta categoria</div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+
+    <button class="btn btn-success">Gerar Pedido</button>
+  </form>
+{% endblock %}

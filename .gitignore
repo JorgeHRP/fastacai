@@ -1,0 +1,52 @@
+# === Python ===
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+*.log
+
+# === Virtual env ===
+.env
+.venv/
+venv/
+ENV/
+env.bak/
+
+# === Configurações locais ===
+*.swp
+*.swo
+*.bak
+*.tmp
+*.old
+
+# === IDEs ===
+.vscode/
+.idea/
+*.iml
+
+# === Sistema operacional ===
+.DS_Store
+Thumbs.db
+
+# === Arquivos sensíveis ===
+# não subir chaves nem configs
+.env
+*.key
+*.pem
+*.crt
+
+# === Gunicorn / Deploy ===
+*.pid
+instance/
+*.sock
+
+# === Tests & coverage ===
+.coverage
+.tox/
+.pytest_cache/
+htmlcov/
+
+
+seed.py

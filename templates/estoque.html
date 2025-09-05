@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Overview de Estoque{% endblock %}
+{% block content %}
+  <h2>📦 Overview de Estoque</h2>
+
+  {% for cat_id, cat_nome in categorias.items() %}
+    <div class="card mb-4">
+      <div class="card-header bg-dark text-white">
+        {{ cat_nome }}
+      </div>
+      <ul class="list-group list-group-flush">
+        {% for p in produtos if p.categoria_id == cat_id %}
+        <li class="list-group-item d-flex align-items-center">
+          {% if p.foto %}
+            <img src="{{ p.foto }}" alt="{{ p.nome }}" width="60" class="me-3">
+          {% else %}
+            <div class="me-3 text-muted">[sem foto]</div>
+          {% endif %}
+          <div>
+            <strong>{{ p.nome }}</strong><br>
+            Unidade: {{ unidades.get(p.unidade_id, '-') }} |
+            Mínimo: {{ p.quantidade_minima }}<br>
+            Fornecedor: {{ fornecedores.get(p.fornecedor_id, {}).get("nome", "-") }}
+          </div>
+        </li>
+        {% endfor %}
+        {% if not (produtos | selectattr("categoria_id", "equalto", cat_id) | list) %}
+          <li class="list-group-item text-muted">Nenhum produto nesta categoria</li>
+        {% endif %}
+      </ul>
+    </div>
+  {% endfor %}
+{% endblock %}
